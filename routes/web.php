@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Models\Category;
+use App\Models\Destination;
+use App\Models\Review;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,3 +23,15 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+// Admin-only routes
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {
+        return view('admin.dashboard', [
+            'destinationsCount' => Destination::count(),
+            'categoriesCount' => Category::count(),
+            'usersCount' => User::count(),
+            'reviewsCount' => Review::count(),
+        ]);
+    })->name('dashboard');
+});

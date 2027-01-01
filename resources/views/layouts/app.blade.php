@@ -28,7 +28,7 @@
                 @auth
                     <span class="text-slate-500">Hi, {{ Auth::user()->name }}</span>
                     @if (Auth::user()->isAdmin())
-                        <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Admin</span>
+                        <a href="{{ route('admin.dashboard') }}" class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full hover:bg-emerald-200">Admin Panel</a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}" class="inline">
                         @csrf
@@ -47,6 +47,9 @@
 
             @auth
                 <p class="py-1 text-slate-500">Hi, {{ Auth::user()->name }} ({{ Auth::user()->role }})</p>
+                @if (Auth::user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}" class="block py-1 text-emerald-700 font-semibold">Admin Panel</a>
+                @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="text-red-600 hover:text-red-700 py-1">Logout</button>
