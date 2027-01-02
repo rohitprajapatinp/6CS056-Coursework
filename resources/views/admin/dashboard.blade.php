@@ -29,4 +29,10 @@
             <p class="text-3xl font-bold text-emerald-700 mt-1">{{ $reviewsCount }}</p>
         </div>
     </div>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+        <a href="{{ route('admin.categories.index') }}" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
+            Manage Categories
+        </a>
+    </div>
 @endsection

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\AuthController;
 use App\Models\Category;
 use App\Models\Destination;
@@ -34,4 +35,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
             'reviewsCount' => Review::count(),
         ]);
     })->name('dashboard');
+
+    Route::resource('categories', CategoryController::class)->except(['show']);
 });
